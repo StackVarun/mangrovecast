@@ -49,14 +49,14 @@ Predicting mangrove change is not new, and we build on that research. Our focus 
 - **From map to action:** every high-risk area gets a cause, a fix and a time window, not only a colour on a map.
 - **Tested on a known year:** we check the model against 2025 before we trust it for 2030.
 - **Honest time ranges:** we give a window such as 2028–2030, not one exact date.
-- **Real restoration sites:** our list covers 27 villages in seven mangrove areas, taken from MSSRF field books.
+- **Real restoration sites:** our list has 27 villages across six mangrove areas, taken from MSSRF atlases. A seventh area, Bhitarkanika, is our healthy comparison.
 - **Satellite and village together:** satellites cover large areas, and villagers show what satellites miss.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Landsat and Sentinel-2] --> D[Satellite and site data]
+    A[Landsat, Sentinel-1 and Sentinel-2] --> D[Satellite and site data]
     B[Global Mangrove Watch] --> D
     C[MSSRF site records] --> D
     D --> E[Past change maps 1990-2025]
@@ -72,10 +72,10 @@ flowchart LR
 
 | Part | Planned tools |
 |---|---|
-| Satellite processing | Google Earth Engine, Landsat, Sentinel-2 |
-| Prediction | CA-Markov and Random Forest |
+| Satellite processing | Google Earth Engine, Landsat, Sentinel-1 (radar), Sentinel-2, ALOS PALSAR-2 |
+| Prediction | CA-Markov and Random Forest (compared with Gradient Boosting and SVM) |
 | Reasons for risk | SHAP |
-| Backend and database | FastAPI, PostgreSQL with PostGIS |
+| Backend and database | Flask, PostgreSQL with PostGIS |
 | Web map | React, Leaflet |
 
 ## Who benefits
@@ -91,7 +91,7 @@ Around Muthupet alone, about **35,900 people** live in the villages that use the
 
 ## Why it can be built
 
-- **Free images:** Landsat and Sentinel-2 cost nothing to use.
+- **Free images:** Landsat, Sentinel-1 and Sentinel-2 cost nothing to use.
 - **Ready-made maps to start from:** Global Mangrove Watch covers 1985–2025.
 - **A clear first test:** an 8 ha plot in Pichavaram, planted in December 1995, with more than 80% survival recorded in 2003 (MSSRF, 2004).
 - **Room to grow:** the same method can be tried on other coasts where maps and site records exist.
@@ -106,7 +106,7 @@ Around Muthupet alone, about **35,900 people** live in the villages that use the
 
 | Challenge | Our answer |
 |---|---|
-| Clouds and tides change how a forest looks | Combine many dry-season images |
+| Clouds and tides change how a forest looks | Combine many dry-season images, and use radar, which sees through clouds |
 | Satellites cannot measure soil salt directly | Use greenness and standing water as clues, then test the soil |
 | A cyclone or new prawn farm can change the future | Give time ranges and update every year |
 | Old field records | Test against the 2025 map and new field checks |
